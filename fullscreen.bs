@@ -96,7 +96,7 @@ the top layer immediately</a> given <var>element</var>.
 <hr>
 
 <div algorithm>
-<p>To <dfn>fully exit fullscreen</dfn> a <a for=/>document</a> <var>document</var>, run these steps:
+<p>To <dfn>fully exit fullscreen</dfn> <var>document</var> (a <a for=/>document</a>):
 
 <ol>
  <li><p>If <var>document</var>'s <a>fullscreen element</a> is null, terminate these steps.
@@ -151,8 +151,7 @@ security risk, or platform limitation.
 <hr>
 
 <div algorithm>
-<p>To <dfn>run the fullscreen steps</dfn> for a <a>document</a> <var>document</var>, run these
-steps:
+<p>To <dfn>run the fullscreen steps</dfn> for <var>document</var> (a <a>document</a>):
 
 <ol>
  <li><p>Let <var>pendingEvents</var> be a <a for=set>clone</a> of <var>document</var>'s
@@ -262,8 +261,8 @@ partial interface mixin DocumentOrShadowRoot {
  <dd><p>Returns <var>shadowroot</var>'s <a>fullscreen element</a>.
 </dl>
 
-<p>A <dfn>fullscreen element ready check</dfn> for an <a>element</a> <var>element</var> returns true
-if all of the following are true, and false otherwise:
+<p>A <dfn>fullscreen element ready check</dfn> for <var>element</var> (an <a>element</a>) returns
+true if all of the following are true, and false otherwise:
 
 <ul>
  <li><p><var>element</var> is <a>connected</a>.
@@ -466,10 +465,10 @@ getter steps are:
 could be an open <{dialog}> element.
 
 <div algorithm>
-<p>To <dfn>collect documents to unfullscreen</dfn> given <var>doc</var>, run these steps:
+<p>To <dfn>collect documents to unfullscreen</dfn> given <var>document</var>:
 
 <ol>
- <li><p>Let <var>docs</var> be an <a>ordered set</a> consisting of <var>doc</var>.
+ <li><p>Let <var>docs</var> be an <a>ordered set</a> consisting of <var>document</var>.
 
  <li>
   <p><a>While</a> true:
@@ -501,54 +500,55 @@ could be an open <{dialog}> element.
 </div>
 
 <div algorithm>
-<p>To <dfn>exit fullscreen</dfn> a <a for=/>document</a> <var>doc</var>, run these steps:
+<p>To <dfn>exit fullscreen</dfn> <var>document</var> (a <a for=/>document</a>):
 
 <ol>
  <li><p>Let <var>promise</var> be a new promise.
 
- <li><p>If <var>doc</var> is not <a>fully active</a> or <var>doc</var>'s <a>fullscreen element</a>
- is null, then reject <var>promise</var> with a {{TypeError}} exception and return
- <var>promise</var>.
+ <li><p>If <var>document</var> is not <a>fully active</a> or <var>document</var>'s
+ <a>fullscreen element</a> is null, then reject <var>promise</var> with a {{TypeError}} exception
+ and return <var>promise</var>.
 
  <li><p>Let <var>resize</var> be false.
 
  <li><p>Let <var>docs</var> be the result of
  <a lt="collect documents to unfullscreen">collecting documents to unfullscreen</a> given
- <var>doc</var>.
+ <var>document</var>.
  <!-- cross-process -->
 
- <li><p>Let <var>topLevelDoc</var> be <var>doc</var>'s <a>node navigable</a>'s
+ <li><p>Let <var>topLevelDoc</var> be <var>document</var>'s <a>node navigable</a>'s
  <a for=navigable>top-level traversable</a>'s <a for=navigable>active document</a>.
  <!-- cross-process -->
 
  <li><p>If <var>topLevelDoc</var> is in <var>docs</var>, and it is a
- <a>simple fullscreen document</a>, then set <var>doc</var> to <var>topLevelDoc</var> and
+ <a>simple fullscreen document</a>, then set <var>document</var> to <var>topLevelDoc</var> and
  <var>resize</var> to true.
 
- <li><p>If <var>doc</var>'s <a>fullscreen element</a> is not <a>connected</a>:
+ <li><p>If <var>document</var>'s <a>fullscreen element</a> is not <a>connected</a>:
   <ol>
-   <li><p><a for=set>Append</a> ({{fullscreenchange}}, <var>doc</var>'s <a>fullscreen element</a>)
-   to <var>doc</var>'s <a>list of pending fullscreen events</a>.
+   <li><p><a for=set>Append</a> ({{fullscreenchange}}, <var>document</var>'s
+   <a>fullscreen element</a>) to <var>document</var>'s <a>list of pending fullscreen events</a>.
 
-   <li><p><a lt="unfullscreen an element">Unfullscreen</a> <var>doc</var>'s <a>fullscreen
+   <li><p><a lt="unfullscreen an element">Unfullscreen</a> <var>document</var>'s <a>fullscreen
    element</a>.
   </ol>
 
  <li><p>Return <var>promise</var>, and run the remaining steps <a>in parallel</a>.
 
- <li><p>Run the <a>fully unlock the screen orientation steps</a> with <var>doc</var>.
+ <li><p>Run the <a>fully unlock the screen orientation steps</a> with <var>document</var>.
 
- <li><p>If <var>resize</var> is true, resize <var>doc</var>'s viewport to its "normal" dimensions.
+ <li><p>If <var>resize</var> is true, resize <var>document</var>'s viewport to its "normal"
+ dimensions.
 
- <li><p>If <var>doc</var>'s <a>fullscreen element</a> is null, then resolve <var>promise</var> with
- undefined and terminate these steps.
+ <li><p>If <var>document</var>'s <a>fullscreen element</a> is null, then resolve <var>promise</var>
+ with undefined and terminate these steps.
 
  <li><p>Let <var>exitDocs</var> be the result of
  <a lt="collect documents to unfullscreen">collecting documents to unfullscreen</a> given
- <var>doc</var>.
+ <var>document</var>.
  <!-- cross-process -->
 
- <li><p>Let <var>descendantDocs</var> be an <a>ordered set</a> consisting of <var>doc</var>'s
+ <li><p>Let <var>descendantDocs</var> be an <a>ordered set</a> consisting of <var>document</var>'s
  <a for=Document>descendant navigables</a>' <a for=navigable>active documents</a> whose
  <a>fullscreen element</a> is non-null, if any, in <a>tree order</a>.
  <!-- cross-process -->
