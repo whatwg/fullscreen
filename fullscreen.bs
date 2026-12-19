@@ -500,7 +500,7 @@ could be an open <{dialog}> element.
 </div>
 
 <div algorithm>
-<p>To <dfn>exit fullscreen</dfn> <var>document</var> (a <a for=/>document</a>):
+<p>To <dfn>exit fullscreen</dfn> <var>document</var> (a <a>document</a>):
 
 <ol>
  <li><p>Let <var>promise</var> be a new promise.
