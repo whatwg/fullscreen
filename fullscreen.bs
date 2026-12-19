@@ -465,7 +465,7 @@ getter steps are:
 could be an open <{dialog}> element.
 
 <div algorithm>
-<p>To <dfn>collect documents to unfullscreen</dfn> given <var>document</var>:
+<p>To <dfn>collect documents to unfullscreen</dfn> given <var>document</var> (a <a>document</a>):
 
 <ol>
  <li><p>Let <var>docs</var> be an <a>ordered set</a> consisting of <var>document</var>.
